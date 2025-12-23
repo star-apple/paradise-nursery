@@ -1,12 +1,24 @@
-import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Link, useNavigate } from "react-router-dom";
 import ProductList from "./components/ProductList";
 import CartItem from "./components/CartItem";
 import AboutUs from "./components/AboutUs";
 import { useSelector } from "react-redux";
 import "./App.css";
 
+function Home() {
+  const navigate = useNavigate();
+  return (
+    <div className="background-image">
+      <h1>Welcome to Paradise Nursery</h1>
+      <button onClick={() => navigate("/plants")}>
+        Get Started
+      </button>
+    </div>
+  );
+}
+
 export default function App() {
-  const count = useSelector(state => state.cart.totalQuantity);
+  const count = useSelector((state) => state.cart.totalQuantity);
 
   return (
     <BrowserRouter>
@@ -17,7 +29,7 @@ export default function App() {
       </nav>
 
       <Routes>
-        <Route path="/" element={<AboutUs />} />
+        <Route path="/" element={<Home />} />
         <Route path="/plants" element={<ProductList />} />
         <Route path="/cart" element={<CartItem />} />
       </Routes>
